@@ -2,7 +2,7 @@ package examengitM;
 
 /**
  *
- * @author Jorge
+ * @author Javi
  */
 public class CocheRC {
 
@@ -22,5 +22,38 @@ public class CocheRC {
         this.velocidad = velocidad;
         this.direccion = direccion;
         this.bateria = bateria;
+    }
+
+    // ahora vamos a crear los metodos de la clase
+    // en este caso acelerar, frenar y girar el coche teledirigido
+
+    int acelerar() {
+        if (bateria > 0) {
+            if (velocidad + 10 <= 100) {
+                velocidad = velocidad + 10;
+            } else {
+                velocidad = 100;
+            }
+            bateria = bateria - 5;
+        }
+        return velocidad;
+    }
+
+    int frenar() {
+        if (velocidad - 10 >= 0) {
+            velocidad = velocidad - 10;
+        } else {
+            velocidad = 0;
+        }
+        return velocidad;
+    }
+
+    String girar(String nuevaDireccion) {
+        if (nuevaDireccion.equalsIgnoreCase("Izquierda") 
+                || nuevaDireccion.equalsIgnoreCase("Derecha") 
+                || nuevaDireccion.equalsIgnoreCase("Recto")) {
+            this.direccion = nuevaDireccion;
+        }
+        return direccion;
     }
 }
